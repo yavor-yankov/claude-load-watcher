@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Load Watcher – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <h1>⚙ Claude Load Watcher Settings</h1>
+
+    <div class="card">
+      <h2>API Key (optional but recommended)</h2>
+      <p class="desc">
+        Adding your Anthropic API key lets the extension <em>proactively</em> poll usage
+        every N seconds, instead of only learning about limits when you actually hit them.
+        The key is stored locally in your browser only.
+      </p>
+      <div class="field">
+        <label for="apiKey">API Key</label>
+        <div class="key-row">
+          <input type="password" id="apiKey" placeholder="sk-ant-api03-…" autocomplete="off" />
+          <button id="btnToggleKey" class="secondary">Show</button>
+          <button id="btnTestKey"   class="secondary">Test</button>
+        </div>
+        <span id="keyStatus" class="key-status"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Monitoring</h2>
+
+      <div class="field">
+        <label for="pollInterval">Poll interval (seconds)</label>
+        <div class="range-row">
+          <input type="range" id="pollInterval" min="30" max="300" step="30" />
+          <span id="pollIntervalVal" class="range-val">60s</span>
+        </div>
+        <span class="desc">Only active when an API key is set.</span>
+      </div>
+
+      <div class="field">
+        <label for="safeThreshold">Safe threshold – alert when usage below</label>
+        <div class="range-row">
+          <input type="range" id="safeThreshold" min="10" max="60" step="5" />
+          <span id="safeThresholdVal" class="range-val">40%</span>
+        </div>
+        <span class="desc">You'll be notified when token usage drops below this %.</span>
+      </div>
+
+      <div class="field">
+        <label for="heavyThreshold">Heavy threshold – flag as heavy when usage above</label>
+        <div class="range-row">
+          <input type="range" id="heavyThreshold" min="50" max="95" step="5" />
+          <span id="heavyThresholdVal" class="range-val">75%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Notifications</h2>
+
+      <div class="toggle-field">
+        <label for="notifyOnSafe">Notify when safe to code</label>
+        <input type="checkbox" id="notifyOnSafe" class="toggle" />
+      </div>
+
+      <div class="toggle-field">
+        <label for="soundEnabled">Play sound with notification</label>
+        <input type="checkbox" id="soundEnabled" class="toggle" />
+      </div>
+
+      <div class="toggle-field">
+        <label for="silentWhenHeavy">Silent mode during heavy usage (no popups)</label>
+        <input type="checkbox" id="silentWhenHeavy" class="toggle" />
+      </div>
+    </div>
+
+    <div class="footer">
+      <button id="btnSave" class="primary">💾 Save Settings</button>
+      <span id="saveStatus" class="save-status"></span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

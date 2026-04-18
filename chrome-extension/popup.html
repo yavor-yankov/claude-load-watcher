@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Load Watcher</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="title">Claude Load Watcher</span>
+      <button id="btnSettings" class="icon-btn" title="Settings">⚙</button>
+    </header>
+
+    <!-- Traffic-light status indicator -->
+    <div class="status-row">
+      <div class="traffic-light">
+        <div class="light" id="lightRed"    data-state="heavy,rate_limited"></div>
+        <div class="light" id="lightYellow" data-state="caution,unknown"></div>
+        <div class="light" id="lightGreen"  data-state="safe"></div>
+      </div>
+      <div class="status-text">
+        <span id="statusLabel" class="status-label">—</span>
+        <span id="statusSub"   class="status-sub">Waiting for data…</span>
+      </div>
+    </div>
+
+    <!-- Token usage bar -->
+    <div class="stat-section" id="statsSection" style="display:none">
+      <div class="bar-wrap">
+        <div class="bar-inner" id="usageBar"></div>
+      </div>
+      <div class="bar-legend">
+        <span id="pctLabel">—% used</span>
+        <span id="remainLabel">— remaining</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-key">Tokens remaining</span>
+          <span class="stat-val" id="tokensRemaining">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">Requests remaining</span>
+          <span class="stat-val" id="requestsRemaining">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">Reset in</span>
+          <span class="stat-val" id="resetIn">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">Updated</span>
+          <span class="stat-val" id="updatedAgo">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- No-data hint -->
+    <div class="hint" id="noDataHint">
+      <p>No data yet. Use Claude in your browser or add an API key in Settings to start monitoring.</p>
+    </div>
+
+    <!-- Footer actions -->
+    <footer>
+      <button id="btnExport" class="link-btn">📊 Export CSV</button>
+      <button id="btnReset"  class="link-btn danger">↺ Reset</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Load Watcher",
+  "version": "1.0.0",
+  "description": "Monitors Claude API rate limits and notifies you when it's safe to code.",
+  "permissions": [
+    "webRequest",
+    "notifications",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://api.anthropic.com/*",
+    "*://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Claude Load Watcher",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://claude.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
